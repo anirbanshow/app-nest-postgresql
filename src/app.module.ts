@@ -16,6 +16,7 @@ import { UserModule } from './user/user.module.js';
         ssl: true,
         entities: [],
         synchronize: true,
+        autoLoadEntities: true,
       }),
     }),
     UserModule,
