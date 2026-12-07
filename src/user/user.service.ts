@@ -9,8 +9,8 @@ import { UpdateUserDto } from './dto/update-user-dto.js';
 export class UserService {
 
     constructor(
-        @InjectRepository(User)
-        private readonly userRepository: Repository<User>,
+        @InjectRepository(User) // Inject the User repository
+        private readonly userRepository: Repository<User>, // Repository<User> is a generic type that allows us to use the User entity
     ) { }
 
     async createUser(user: CreateUserDto): Promise<User> {
@@ -24,11 +24,11 @@ export class UserService {
     }
 
     async findAllUsers(): Promise<User[]> {
-        return this.userRepository.find();
+        return this.userRepository.find({ relations: { posts: true } });
     }
 
     async findUserById(id: number): Promise<User> {
-        const user = await this.userRepository.findOneBy({ id });
+        const user = await this.userRepository.findOne({ where: { id }, relations: { posts: true } });
         if (!user) {
             throw new NotFoundException('User not found');
         }
