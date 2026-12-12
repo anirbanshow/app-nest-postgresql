@@ -1,8 +1,9 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put } from '@nestjs/common';
-import { UserService } from './user.service.js';
+import { LoginResponse, UserService } from './user.service.js';
 import { User } from './user-entity.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user-dto.js';
+import { LoginUserDto } from './dto/login-user-dto.js';
 
 @Controller('user')
 export class UserController {
@@ -11,9 +12,14 @@ export class UserController {
     private readonly userService: UserService
   ) { }
 
-  @Post()
+  @Post('create')
   async createUser(@Body() user: CreateUserDto): Promise<User> {
     return this.userService.createUser(user);
+  }
+
+  @Post('login')
+  async loginUser(@Body() user: LoginUserDto): Promise<LoginResponse> {
+    return this.userService.loginUser(user);
   }
 
   @Get()
