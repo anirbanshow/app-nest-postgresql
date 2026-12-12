@@ -9,7 +9,7 @@ import { LoginUserDto } from './dto/login-user-dto.js';
 import { JwtService } from '@nestjs/jwt';
 
 export interface UserResponse {
-    id: number;
+    sub: number;
     email: string;
     name: string;
     age: number;
@@ -70,7 +70,7 @@ export class UserService {
             message: 'Login successful',
             token: token,
             user: {
-                id: existingUser.id,
+                sub: existingUser.id,
                 email: existingUser.email,
                 name: existingUser.name,
                 age: existingUser.age
